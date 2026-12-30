@@ -22,7 +22,7 @@ h1,.stop h2,.leaf h2,.leaf h3{background:var(--gold);-webkit-background-clip:tex
 .hero p{font-size:clamp(1.18rem,2.4vw,1.45rem);line-height:1.42;max-width:25em;margin:.7em auto 0;text-shadow:0 0 14px #0b0713,0 0 5px #0b0713}
 .hero .rule{margin:10px auto 0}
 .moon{position:absolute;z-index:0;left:50%;bottom:11svh;width:min(82vw,56svh);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 40%,#b9a6bd44 0 9%,transparent 10%),radial-gradient(circle at 64% 28%,#b9a6bd3d 0 6%,transparent 7%),radial-gradient(circle at 58% 62%,#b9a6bd44 0 13%,transparent 14%),radial-gradient(circle at 40% 36%,#fff3da,#e6cfc4 62%,#b796b0);box-shadow:0 0 70px 12px #e9c6d255,0 0 200px 60px #9a63b455}
-.skyline svg{position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);height:42svh;min-width:100%;display:block}
+.skyline svg{overflow:visible;position:absolute;z-index:1;left:50%;bottom:0;transform:translateX(-50%);height:42svh;min-width:100%;display:block}
 .wood svg{overflow:visible;position:absolute;z-index:3;top:0;height:100%;width:auto;max-width:none}
 .wood svg:first-child{left:clamp(-150px,-26vw + 90px,0px)}
 .wood svg:last-child{right:clamp(-150px,-26vw + 90px,0px);transform:scaleX(-1)}
