@@ -10,14 +10,14 @@ const N=Object.keys(SPOT).length;
 const cache={};
 function pic(path,cb){if(path in cache){if(cache[path])cb(cache[path]);return}const ext=["webp","jpg","png"];let i=0;const t=new Image;t.onload=()=>{cache[path]=t.src;cb(t.src)};t.onerror=()=>{if(++i<ext.length)t.src=`img/${path}.${ext[i]}`;else cache[path]=""};t.src=`img/${path}.${ext[0]}`}
 const have=(path)=>(window.PICS||[]).includes(path);
-const draw=id=>`<svg class="draw" viewBox="0 0 600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[id]}</svg>`;
+const draw=(id,src)=>ART.plate(id,M.find(m=>m.id===id).sky,src);
 M.forEach((m,i)=>{
- const s=document.createElement("section"),next=(M[i+1]||{sky:"#432338"}).sky;s.className="stop";s.id="at-"+m.id;s.style.background=`linear-gradient(${m.sky},${next})`;
+ const s=document.createElement("section"),next=(M[i+1]||{sky:"#33142a"}).sky,dk=c=>`color-mix(in srgb,${c} 46%,#08050d)`;s.className="stop";s.id="at-"+m.id;s.style.setProperty("--a",dk(m.sky));s.style.setProperty("--b",dk(next));
  if(m.secret)s.classList.add(open?"open":"shut");
- s.innerHTML=`<div class="wrap"><div class="scene">${draw(m.id)}</div><div class="txt"></div></div>`;
+ s.innerHTML=`<div class="wrap"><div class="scene">${draw(m.id)}</div><div class="txt"></div></div>${i<M.length-1?ART.rule:""}`;
  town.append(s);fill(m,s);
- if(have("places/"+m.id)&&(!m.secret||open))pic("places/"+m.id,src=>{const im=new Image;im.src=src;im.alt=m.place;$(".draw",s).replaceWith(im)});
- if(SPOT[m.id]&&!got.has(m.id)){const b=document.createElement("button");b.className="glove";b.setAttribute("aria-label","A white glove");b.innerHTML=GLOVE;b.style.left=SPOT[m.id][0]+"%";b.style.top=SPOT[m.id][1]+"%";b.onclick=()=>{b.classList.add("got");got.add(m.id);save();tally(true)};$(".scene",s).append(b)}
+ if(have("places/"+m.id)&&(!m.secret||open))pic("places/"+m.id,src=>{$(".draw",s).outerHTML=draw(m.id,src)});
+ if(SPOT[m.id]&&!got.has(m.id)){const b=document.createElement("button");b.className="glove";b.setAttribute("aria-label","A white glove");b.innerHTML=GLOVE;b.style.left=Math.max(8,Math.min(78,SPOT[m.id][0]))+"%";b.style.top=(SPOT[m.id][1]*3.8+110)/4.9-3+"%";b.onclick=()=>{b.classList.add("got");got.add(m.id);save();tally(true)};$(".scene",s).append(b)}
 });
 function fill(m,s){const t=$(".txt",s);
  if(m.secret&&!open){t.innerHTML=`<h2>Nothing</h2><p class="as">Between two houses</p><p class="hook">There's a gap here. It's about three feet wide. You could've sworn that there was a door in it a minute ago.</p>`;return}
@@ -33,9 +33,9 @@ function tally(now){
 tally();
 function show(m){
  const link=(window.BOT_LINKS||{})[m.id];
- dlg.innerHTML=`<div class="shutit"><button>Shut the book</button></div><div class="spread"><div class="leaf"><h2 id="bname">${m.name}</h2><p class="as">${m.as}</p><div class="face"></div><h3>The way they tell it</h3><p class="told">${m.told}</p><h3>The way it was</h3><p>${m.was}</p>${link?`<a class="play" href="${link}">Play ${m.name.split(" ")[0]}</a>`:""}</div><div class="leaf"><p class="say">\u201c${m.say}\u201d</p><h3>Ten ways to meet him</h3><ol class="ways">${m.ch.map(c=>`<li>${c}</li>`).join("")}</ol><div class="girl"><h3>Who Luci plays</h3><div class="gp"></div><p><b>${m.girl}</b>, ${m.girlis}. ${m.gtext}</p><p>You can be anybody you like.</p></div></div></div><div class="torn"><h3>${m.secret?"The page he's never dared to read":"The page that somebody tore out"}</h3><p>${m.end}</p></div>`;
- const f=$(".face",dlg);f.innerHTML=draw(m.id);f.style.background=m.sky;
- if(have("men/"+m.id))pic("men/"+m.id,src=>{f.innerHTML="";const im=new Image;im.src=src;im.alt=m.name;f.append(im)});
+ dlg.innerHTML=`<div class="cover"><div class="shutit"><button>Shut the book</button></div><div class="spread"><div class="leaf"><h2 id="bname">${m.name}</h2><p class="as">${m.as}</p><div class="face"></div><h3>The way they tell it</h3><p class="told">${m.told}</p><h3>The way it was</h3><p>${m.was}</p>${link?`<a class="play" href="${link}">Play ${m.name.split(" ")[0]}</a>`:""}</div><div class="leaf">${ART.rule}<p class="say">\u201c${m.say}\u201d</p><h3>Ten ways to meet him</h3><ol class="ways">${m.ch.map(c=>`<li>${c}</li>`).join("")}</ol><div class="girl"><h3>Who Luci plays</h3><div class="gp"></div><p><b>${m.girl}</b>, ${m.girlis}. ${m.gtext}</p><p>You can be anybody you like.</p></div></div></div><div class="torn"><h3>${m.secret?"The page he's never dared to read":"The page that somebody tore out"}</h3><p>${m.end}</p></div></div>`;
+ const f=$(".face",dlg);f.innerHTML=draw(m.id);
+ if(have("men/"+m.id))pic("men/"+m.id,src=>{f.innerHTML="";f.classList.add("photo");const im=new Image;im.src=src;im.alt=m.name;f.append(im)});
  if(have("girls/"+m.id))pic("girls/"+m.id,src=>{const im=new Image;im.src=src;im.alt=m.girl;$(".gp",dlg).append(im)});
  $(".shutit button",dlg).onclick=()=>dlg.close();
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;history.replaceState(null,"","#"+m.id)}
