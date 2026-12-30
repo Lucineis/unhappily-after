@@ -32,9 +32,10 @@ function tally(now){
  find.innerHTML=`<h3>Somebody keeps dropping his gloves</h3><p>They're white, and there's one at every man's place, ${N} in all. You've found ${got.size}. If you find the lot, you'll see who lives in the gap between two houses on Lantern Street.</p><button class="plain">I give up, just show me</button>`;$("button",find).onclick=()=>unlock(true);
  if(now&&got.size===N)setTimeout(()=>unlock(true),700)}
 tally();
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function show(m){
  const link=(window.BOT_LINKS||{})[m.id];
- dlg.innerHTML=`<div class="cover"><div class="shutit"><button>Shut the book</button></div><div class="spread"><div class="leaf"><h2 id="bname">${m.name}</h2><p class="as">${m.as}</p><div class="face"></div><h3>The way they tell it</h3><p class="told">${m.told}</p><h3>The way it was</h3><p>${m.was}</p>${link?`<a class="play" href="${link}">Play ${m.name.split(" ")[0]}</a>`:""}</div><div class="leaf">${ART.rule}<p class="say">\u201c${m.say}\u201d</p><h3>Ten ways to meet him</h3><ol class="ways">${m.ch.map(c=>`<li>${c}</li>`).join("")}</ol></div></div><div class="torn"><h3>${m.secret?"The page he's never dared to read":"The page that somebody tore out"}</h3><p>${m.end}</p></div></div>`;
+ dlg.innerHTML=`<div class="cover"><div class="shutit"><button>Shut the book</button></div><img class="ban" src="img/banners/${m.id}.${calm?"jpg":"webp"}" alt="" width="900" height="300"><div class="spread"><div class="leaf"><h2 id="bname">${m.name}</h2><p class="as">${m.as}</p><div class="face"></div><h3>The way they tell it</h3><p class="told">${m.told}</p><h3>The way it was</h3><p>${m.was}</p>${link?`<a class="play" href="${link}">Play ${m.name.split(" ")[0]}</a>`:""}</div><div class="leaf">${ART.rule}<p class="say">\u201c${m.say}\u201d</p><h3>Ten ways to meet him</h3><ol class="ways">${m.ch.map(c=>`<li>${c}</li>`).join("")}</ol></div></div><div class="torn"><h3>${m.secret?"The page he's never dared to read":"The page that somebody tore out"}</h3><p>${m.end}</p></div></div>`;
  const f=$(".face",dlg);f.innerHTML=draw(m.id);
  if(have("men/"+m.id))pic("men/"+m.id,src=>{f.innerHTML="";f.classList.add("photo");const im=new Image;im.src=src;im.alt=m.name;f.append(im)});
  $(".shutit button",dlg).onclick=()=>dlg.close();
