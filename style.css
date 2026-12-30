@@ -103,3 +103,7 @@ dialog{max-height:100dvh;height:100dvh;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(min-width:761px){.hero h1{font-size:min(13vw,16svh)}.apple{height:15svh}.moon{width:44svh;bottom:3svh}.hero .wrap{padding-bottom:43svh}.skyline svg{height:36svh}}
+
+/* the button back to The Velvet Pour, the home page for every series */
+.barlink{position:absolute;z-index:6;top:12px;left:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;background:#3a0d28e0;color:#ffd88f!important;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1.5px #c58f45}
+.barlink svg{position:static;width:22px;height:22px;fill:none;stroke:#ff6b9d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.barlink ellipse{stroke:#ffd88f}
