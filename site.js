@@ -21,7 +21,8 @@ M.forEach((m,i)=>{
 });
 function fill(m,s){const t=$(".txt",s);
  if(m.secret&&!open){t.innerHTML=`<h2>Nothing</h2><p class="as">Between two houses</p><p class="hook">There's a gap here. It's about three feet wide. You could've sworn that there was a door in it a minute ago.</p>`;return}
- t.innerHTML=`<h2>${m.name}</h2><p class="as">${m.as}</p><p class="hook">${m.hook}</p><button class="read">Read his story</button>`;$(".read",t).onclick=()=>show(m)}
+ t.innerHTML=`<h2>${m.name}</h2><p class="as">${m.as}</p><p class="hook">${m.hook}</p><button class="read">Read his story</button>`;$(".read",t).onclick=()=>show(m);
+ if(have("men/"+m.id+"-face")){t.classList.add("has");const b=document.createElement("button");b.className="cameo";b.setAttribute("aria-label","Read "+m.name+"'s story");b.innerHTML=`<img src="img/men/${m.id}-face.webp" alt="" width="240" height="300" loading="lazy">`;b.onclick=()=>show(m);t.prepend(b)}}
 const st=document.createElement("div");st.className="stalk";st.setAttribute("aria-hidden","true");town.append(st);
 const grow=()=>{const c=$("#at-barnaby");st.style.height=c.offsetTop+c.offsetHeight*.8+"px"};grow();addEventListener("resize",grow);document.fonts&&document.fonts.ready.then(grow);new ResizeObserver(grow).observe(town);
 function unlock(go){open=true;save();const m=M.find(x=>x.secret),s=$("#at-"+m.id);s.classList.remove("shut");s.classList.add("open");fill(m,s);tally();if(go)s.scrollIntoView({block:"center"})}
