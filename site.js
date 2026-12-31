@@ -1,8 +1,11 @@
 (()=>{
 const $=(q,r=document)=>r.querySelector(q),M=window.MEN,S=window.SCENES,town=$("#town"),dlg=$("#book"),count=$(".count"),find=$(".find");
 const GLOVE='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 37V23L6 16c-2-3 2-6 5-3l3 3V6c0-4 5-4 5 0v8V4c0-4 5-4 5 0v10V6c0-4 5-4 5 0v11l1-6c1-4 5-3 5 1l-3 17-3 8z" fill="#fff" stroke="#6d5a80" stroke-width="1.4"/><path d="M13 32h17" stroke="#6d5a80" stroke-width="1.6"/></svg>';
-// where each glove is hiding, in % of the drawing
-const SPOT={cormoran:[5,72],gaspard:[80,70],vasily:[8,74],jafar:[17,76],auric:[84,76],lucan:[1,74],barnaby:[7,78],tobias:[72,78],hallvard:[86,48],ansgar:[10,78],roland:[40,80]};
+// where each glove is hiding on his painting, in % from the left and top
+const SPOT={"ansgar": [38, 68], "barnaby": [71, 80], "hallvard": [63, 61], "cormoran": [63, 54], "lucan": [72, 73], "gaspard": [33, 74], "tobias": [61, 67], "vasily": [44, 77], "jafar": [36, 80], "auric": [35, 83], "roland": [34, 82]};
+// a man's painting loads when his place is about to scroll into view
+const hang=s=>{const m=M.find(x=>"at-"+x.id===s.id),id="places/"+(m.secret&&!open?"gap":m.id);if(have(id))pic(id,src=>{$(".draw",s).outerHTML=draw(m.id,src)})};
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);hang(e.target)}}),{rootMargin:"1400px"});
 let got=new Set,open=false;
 try{const s=JSON.parse(localStorage.getItem("ua-gloves")||"{}");got=new Set((s.got||[]).filter(i=>SPOT[i]));open=!!s.open}catch(e){}
 const save=()=>{try{localStorage.setItem("ua-gloves",JSON.stringify({got:[...got],open}))}catch(e){}};
@@ -16,8 +19,8 @@ M.forEach((m,i)=>{
  if(m.secret)s.classList.add(open?"open":"shut");
  s.innerHTML=`<div class="wrap"><div class="scene">${draw(m.id)}</div><div class="txt"></div></div>${i<M.length-1?ART.rule:""}`;
  town.append(s);fill(m,s);
- if(have("places/"+m.id)&&(!m.secret||open))pic("places/"+m.id,src=>{$(".draw",s).outerHTML=draw(m.id,src)});
- if(SPOT[m.id]&&!got.has(m.id)){const b=document.createElement("button");b.className="glove";b.setAttribute("aria-label","A white glove");b.innerHTML=GLOVE;b.style.left=Math.max(8,Math.min(78,SPOT[m.id][0]))+"%";b.style.top=(SPOT[m.id][1]*3.8+110)/4.9-3+"%";b.onclick=()=>{b.classList.add("got");got.add(m.id);save();tally(true)};$(".scene",s).append(b)}
+ near.observe(s);
+ if(SPOT[m.id]&&!got.has(m.id)){const b=document.createElement("button");b.className="glove";b.setAttribute("aria-label","A white glove");b.innerHTML=GLOVE;b.style.left=SPOT[m.id][0]+"%";b.style.top=SPOT[m.id][1]+"%";b.onclick=()=>{b.classList.add("got");got.add(m.id);save();tally(true)};$(".scene",s).append(b)}
 });
 function fill(m,s){const t=$(".txt",s);
  if(m.secret&&!open){t.innerHTML=`<h2>Nothing</h2><p class="as">Between two houses</p><p class="hook">There's a gap here. It's about three feet wide. You could've sworn that there was a door in it a minute ago.</p>`;return}
@@ -25,7 +28,7 @@ function fill(m,s){const t=$(".txt",s);
  if(have("men/"+m.id+"-face")){t.classList.add("has");const b=document.createElement("button");b.className="cameo";b.setAttribute("aria-label","Read "+m.name+"'s story");b.innerHTML=`<img src="img/men/${m.id}-face.webp" alt="" width="240" height="300" loading="lazy">`;b.onclick=()=>show(m);t.prepend(b)}}
 const st=document.createElement("div");st.className="stalk";st.setAttribute("aria-hidden","true");town.append(st);
 const grow=()=>{const c=$("#at-barnaby");st.style.height=c.offsetTop+c.offsetHeight*.8+"px"};grow();addEventListener("resize",grow);document.fonts&&document.fonts.ready.then(grow);new ResizeObserver(grow).observe(town);
-function unlock(go){open=true;save();const m=M.find(x=>x.secret),s=$("#at-"+m.id);s.classList.remove("shut");s.classList.add("open");fill(m,s);tally();if(go)s.scrollIntoView({block:"center"})}
+function unlock(go){open=true;save();const m=M.find(x=>x.secret),s=$("#at-"+m.id);s.classList.remove("shut");s.classList.add("open");fill(m,s);hang(s);tally();if(go)s.scrollIntoView({block:"center"})}
 function tally(now){
  count.hidden=!got.size||open;count.innerHTML=GLOVE+`${got.size} of ${N} gloves`;
  if(open){find.innerHTML=`<h3>You found the house that nobody sees</h3><p>It's the thin white house between Ja'far's and Auric's. He's delighted. He's never had a visitor before.</p><button class="plain">Go and see him</button>`;$("button",find).onclick=()=>$("#at-percival").scrollIntoView({block:"center"});return}
