@@ -138,3 +138,6 @@ dialog{max-height:100dvh;height:100dvh;margin:0}
  .hang{display:none}.hero .wrap{padding-top:16px}.apple{height:clamp(74px,12svh,104px);margin-bottom:6px;animation-duration:5s}
  .hero h1{font-size:clamp(3.6rem,20.5vw,8rem)}.hero p{line-height:1.36;font-size:1.13rem}
 }
+/* the painted bottle, straight off the bar */
+.tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
+.tobar{align-items:flex-end;padding-bottom:0}.tobar span{padding-bottom:18px}
