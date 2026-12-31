@@ -141,3 +141,5 @@ dialog{max-height:100dvh;height:100dvh;margin:0}
 /* the painted bottle, straight off the bar */
 .tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
 .tobar{align-items:flex-end;padding-bottom:0}.tobar span{padding-bottom:18px}
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
