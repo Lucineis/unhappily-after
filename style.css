@@ -143,3 +143,9 @@ dialog{max-height:100dvh;height:100dvh;margin:0}
 .tobar{align-items:flex-end;padding-bottom:0}.tobar span{padding-bottom:18px}
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.last{--ink:#ece3ee;--bone:#17101f;background:linear-gradient(color-mix(in srgb,#33142a 46%,#08050d),#2a1a33 130px,var(--bone) 290px)}
+.moods button{box-shadow:inset 0 0 0 3px var(--bone),inset 0 0 0 4px #ece3ee44}.moods button[aria-pressed=true]{background:var(--lamp);color:#1a0f24;border-color:var(--lamp);box-shadow:inset 0 0 0 3px var(--lamp),inset 0 0 0 4px #1a0f2466}
+.picks button{border-top-color:#d63a5e}footer{color:#c2b2c9}
